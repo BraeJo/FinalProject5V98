@@ -1,0 +1,144 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Resume{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <p class="mono mb-2 fade-in" style="color: var(--accent);">// resume</p>
+                <h1 class="section-title fade-in delay-1">Resume</h1>
+
+                <!-- Contact -->
+                <div class="card-custom p-4 mt-4 fade-in delay-1">
+                    <div class="d-flex flex-wrap gap-3 align-items-center" style="color: var(--text-secondary);">
+                        <span><i class="bi bi-geo-alt" style="color: var(--accent);"></i> Waco, TX</span>
+                        <span><i class="bi bi-telephone" style="color: var(--accent);"></i> (713) 344-7290</span>
+                        <span><i class="bi bi-envelope" style="color: var(--accent);"></i> Braeden_Jones1@baylor.edu</span>
+                        <a href="https://www.linkedin.com/in/braedenjones" style="color: var(--accent);"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="card-custom p-4 mt-4 fade-in delay-2">
+                    <h5 style="color: var(--accent);"><i class="bi bi-person-lines-fill"></i> Career Profile</h5>
+                    <p style="color: var(--text-secondary); line-height: 1.8;" class="mb-0">
+                        Finance and Management Information Systems professional with hands-on experience
+                        in financial administration, AI application development, and team leadership.
+                        Certified in Microsoft Excel with strong skills in Python, Django, and modern AI tools.
+                        Solution-driven thinker with a track record of building intelligent tools to streamline
+                        university finance workflows. Eager to apply AI and data skills to drive efficiency and innovation.
+                    </p>
+                </div>
+
+                <!-- Education -->
+                <h4 class="mt-5 mb-3 fade-in delay-2" style="color: var(--accent);">
+                    <i class="bi bi-mortarboard"></i> Education
+                </h4>
+                <div class="card-custom p-4 fade-in delay-2">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div>
+                            <h5 class="mb-1">Baylor University</h5>
+                            <p class="mono mb-1" style="color: var(--accent); font-size: 0.85rem;">Waco, Texas</p>
+                        </div>
+                        <span class="mono" style="color: var(--text-secondary); font-size: 0.85rem;">May 2024</span>
+                    </div>
+                    <p class="mb-1" style="color: var(--text-secondary);">Bachelor of Business Administration</p>
+                    <p class="mb-1" style="color: var(--text-secondary);">Majors: Finance and Management Information Systems</p>
+                    <p class="mb-0" style="color: var(--text-secondary);">GPA: 3.3</p>
+                </div>
+
+                <!-- Experience -->
+                <h4 class="mt-5 mb-3 fade-in delay-3" style="color: var(--accent);">
+                    <i class="bi bi-briefcase"></i> Experience
+                </h4>
+
+                <div class="timeline-item fade-in delay-3">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div>
+                            <h5 class="mb-1">Financial Administrator</h5>
+                            <p class="mono mb-1" style="color: var(--accent); font-size: 0.85rem;">Baylor University</p>
+                        </div>
+                        <span class="mono" style="color: var(--text-secondary); font-size: 0.85rem;">June 2024 — Present</span>
+                    </div>
+                    <ul style="color: var(--text-secondary); padding-left: 1.2rem;">
+                        <li>Played a key role in ensuring compliance with federal and state guidelines</li>
+                        <li>Helped with year-end for fiscal year 2024 by preparing the footnote for postretirement benefits</li>
+                        <li>Served as a subject matter expert on financial systems and University business policies and processes</li>
+                        <li>Processed requisitions and expense reports, ensuring accuracy of accounting strings to guarantee allocation to the correct general ledger accounts</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item fade-in delay-3">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div>
+                            <h5 class="mb-1">Founder & President — Men's Club Basketball</h5>
+                            <p class="mono mb-1" style="color: var(--accent); font-size: 0.85rem;">Baylor University</p>
+                        </div>
+                        <span class="mono" style="color: var(--text-secondary); font-size: 0.85rem;">Fall 2022 — May 2024</span>
+                    </div>
+                    <ul style="color: var(--text-secondary); padding-left: 1.2rem;">
+                        <li>Founded the men's club basketball team for the first time in Baylor history</li>
+                        <li>Fundraised over $4,000 in 2 months to travel to Baltimore for the national tournament</li>
+                        <li>Planned and managed the annual budget, ensuring sufficient funds for all activities and events</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item fade-in delay-3">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                        <div>
+                            <h5 class="mb-1">Assistant Manager</h5>
+                            <p class="mono mb-1" style="color: var(--accent); font-size: 0.85rem;">Tropical Smoothie Cafe</p>
+                        </div>
+                        <span class="mono" style="color: var(--text-secondary); font-size: 0.85rem;">Summer 2022</span>
+                    </div>
+                    <ul style="color: var(--text-secondary); padding-left: 1.2rem;">
+                        <li>Managed a team of 13 employees to efficiently run a restaurant and increase owner profits</li>
+                        <li>Ordered produce shipments so store was never out of any food products</li>
+                        <li>Coordinated opening and closing operations including register counts, equipment checks, and security</li>
+                    </ul>
+                </div>
+
+                <!-- Technical Skills -->
+                <h4 class="mt-5 mb-3 fade-in delay-3" style="color: var(--accent);">
+                    <i class="bi bi-code-slash"></i> Technical Skills
+                </h4>
+                <div class="card-custom p-4 fade-in delay-3">
+                    {% if skills %}
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for skill in skills %}
+                            <span class="tag">{{ skill.name }}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p style="color: var(--text-secondary);" class="mb-0">Skills loaded from database.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Additional -->
+                <h4 class="mt-5 mb-3 fade-in delay-4" style="color: var(--accent);">
+                    <i class="bi bi-plus-circle"></i> Additional
+                </h4>
+                <div class="card-custom p-4 fade-in delay-4">
+                    <ul style="color: var(--text-secondary); padding-left: 1.2rem;" class="mb-0">
+                        <li>Player for Baylor Basketball Dream Team and the Men's Club team</li>
+                        <li>Hurricane Harvey relief volunteer in 2017</li>
+                    </ul>
+                </div>
+
+                <!-- Key Projects -->
+                <h4 class="mt-5 mb-3 fade-in delay-4" style="color: var(--accent);">
+                    <i class="bi bi-folder2-open"></i> Key Projects
+                </h4>
+                <div class="card-custom p-4 fade-in delay-4">
+                    <p style="color: var(--text-secondary);" class="mb-0">
+                        See the <a href="{% url 'projects' %}" style="color: var(--accent);">Projects page</a>
+                        for detailed descriptions of all six AI portfolio projects, including chatbots,
+                        agent workflows, machine learning models, and web applications.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

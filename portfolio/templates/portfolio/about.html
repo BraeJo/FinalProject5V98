@@ -1,0 +1,78 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <p class="mono mb-2 fade-in" style="color: var(--accent);">// about_me</p>
+                <h1 class="section-title fade-in delay-1">About Me</h1>
+
+                <div class="fade-in delay-2" style="background: var(--surface-2); border: 1px solid var(--border-color); border-radius: 16px; padding: 2rem; margin-top: 2rem;">
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        I'm <strong style="color: var(--accent);">Braeden Jones</strong>, a Finance and Management Information
+                        Systems graduate from <strong style="color: var(--accent);">Baylor University</strong> currently working
+                        as a Financial Administrator at the university. I combine a strong foundation in business and finance
+                        with a growing skill set in AI, automation, and full-stack development.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        Through my AI course, I've built projects spanning chatbots, agent workflows,
+                        machine learning models, and full-stack web applications. I believe the most impactful AI work
+                        happens when you deeply understand the problem domain — and my daily experience
+                        in university finance gives me that perspective.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        Outside of work and academics, I founded Baylor's first-ever Men's Club Basketball team,
+                        fundraising over $4,000 to compete at the national tournament. I'm always looking for
+                        the next problem to solve — whether on the court or in code.
+                    </p>
+                </div>
+
+                <!-- Quick Facts -->
+                <div class="row g-3 mt-4">
+                    <div class="col-md-6 fade-in delay-2">
+                        <div class="card-custom p-3">
+                            <h6 style="color: var(--accent);"><i class="bi bi-mortarboard"></i> Education</h6>
+                            <p class="mb-0">BBA — Finance & MIS, Baylor University</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 fade-in delay-3">
+                        <div class="card-custom p-3">
+                            <h6 style="color: var(--accent);"><i class="bi bi-geo-alt"></i> Location</h6>
+                            <p class="mb-0">Waco, Texas</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 fade-in delay-3">
+                        <div class="card-custom p-3">
+                            <h6 style="color: var(--accent);"><i class="bi bi-lightning"></i> Interests</h6>
+                            <p class="mb-0">AI/ML, Automation, Finance, Basketball</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 fade-in delay-4">
+                        <div class="card-custom p-3">
+                            <h6 style="color: var(--accent);"><i class="bi bi-heart"></i> Passion</h6>
+                            <p class="mb-0">Solving real business problems with AI</p>
+                        </div>
+                    </div>
+                </div>
+
+                {% if experiences %}
+                <!-- Experience Timeline -->
+                <h2 class="section-title mt-5 fade-in">Experience</h2>
+                <div class="mt-4">
+                    {% for exp in experiences %}
+                    <div class="timeline-item fade-in delay-{{ forloop.counter }}">
+                        <h5 class="mb-1">{{ exp.title }}</h5>
+                        <p class="mono mb-1" style="color: var(--accent); font-size: 0.85rem;">{{ exp.organization }}</p>
+                        <small style="color: var(--text-secondary);">{{ exp.start_date }} — {{ exp.end_date }}</small>
+                        <p class="mt-2" style="color: var(--text-secondary);">{{ exp.description }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

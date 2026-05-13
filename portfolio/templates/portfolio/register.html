@@ -1,0 +1,40 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5 mx-auto">
+                <div class="card-custom p-4 fade-in">
+                    <h3 class="text-center mb-4" style="color: var(--accent);"><i class="bi bi-person-plus"></i> Register</h3>
+                    <form method="post" action="{% url 'register' %}">
+                        {% csrf_token %}
+                        {% for field in form %}
+                        <div class="mb-3">
+                            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                            <input type="{% if 'password' in field.name %}password{% else %}text{% endif %}"
+                                   class="form-control {% if field.errors %}is-invalid{% endif %}"
+                                   id="{{ field.id_for_label }}"
+                                   name="{{ field.name }}"
+                                   {% if field.value %}value="{{ field.value }}"{% endif %}
+                                   required>
+                            {% if field.errors %}
+                            <div class="invalid-feedback">{{ field.errors.0 }}</div>
+                            {% endif %}
+                            {% if field.help_text %}
+                            <small style="color: var(--text-secondary);">{{ field.help_text }}</small>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-accent w-100">Create Account</button>
+                    </form>
+                    <p class="text-center mt-3" style="color: var(--text-secondary);">
+                        Already have an account? <a href="{% url 'login' %}" style="color: var(--accent);">Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

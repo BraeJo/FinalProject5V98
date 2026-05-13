@@ -1,0 +1,117 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <!-- Breadcrumb -->
+                <nav class="mb-4 fade-in">
+                    <a href="{% url 'projects' %}" style="color: var(--accent); text-decoration: none;">
+                        <i class="bi bi-arrow-left"></i> Back to Projects
+                    </a>
+                </nav>
+
+                <!-- Header -->
+                <div class="fade-in delay-1">
+                    <span class="cat-badge">{{ project.get_category_display }}</span>
+                    <h1 class="section-title mt-2">{{ project.title }}</h1>
+                    <p class="lead" style="color: var(--text-secondary);">{{ project.summary }}</p>
+                </div>
+
+                <!-- Screenshot / Visual -->
+                <div class="fade-in delay-2 my-4">
+                    {% if project.category == 'media' %}
+                    <video controls style="width: 100%; border-radius: 16px; border: 1px solid var(--border-color);">
+                        <source src="{% static 'images/google-flow-video.mp4' %}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    {% else %}
+                    <div class="project-img-placeholder" style="border-radius: 16px; min-height: 300px; border: 1px solid var(--border-color);">
+                        {% if project.category == 'chatbot' %}
+                            <i class="bi bi-chat-dots"></i>
+                        {% elif project.category == 'agent' %}
+                            <img src="{% static 'images/n8n-workflow.png' %}" alt="n8n Workflow" style="width: 100%; border-radius: 12px;">
+                        {% elif project.category == 'langchain' %}
+                            <i class="bi bi-link-45deg"></i>
+                        {% elif project.category == 'ml' %}
+                            <i class="bi bi-graph-up-arrow"></i>
+                        {% elif project.category == 'django' %}
+                            <i class="bi bi-globe"></i>
+                        {% else %}
+                            <i class="bi bi-cpu"></i>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Tools Used -->
+                <div class="fade-in delay-2 mb-4">
+                    <h5 style="color: var(--accent);"><i class="bi bi-tools"></i> Tools Used</h5>
+                    <div>
+                        {% for tool in project.tools_list %}
+                            <span class="tag">{{ tool }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Detail Sections -->
+                <div class="fade-in delay-3">
+                    <!-- Business Problem -->
+                    <div class="card-custom p-4 mb-4">
+                        <h5><i class="bi bi-exclamation-triangle" style="color: var(--accent);"></i> Business Problem</h5>
+                        <p class="mb-0" style="color: var(--text-secondary); line-height: 1.8;">{{ project.business_problem }}</p>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div class="card-custom p-4 mb-4">
+                        <h5><i class="bi bi-stars" style="color: var(--accent);"></i> Key Features</h5>
+                        <ul style="color: var(--text-secondary);">
+                            {% for feature in project.features_list %}
+                                <li class="mb-1">{{ feature }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- Your Role -->
+                    <div class="card-custom p-4 mb-4">
+                        <h5><i class="bi bi-person-badge" style="color: var(--accent);"></i> My Role / Contribution</h5>
+                        <p class="mb-0" style="color: var(--text-secondary); line-height: 1.8;">{{ project.role_contribution }}</p>
+                    </div>
+
+                    <!-- Biggest Challenge -->
+                    <div class="card-custom p-4 mb-4">
+                        <h5><i class="bi bi-lightning" style="color: var(--accent);"></i> Biggest Challenge</h5>
+                        <p class="mb-0" style="color: var(--text-secondary); line-height: 1.8;">{{ project.challenges }}</p>
+                    </div>
+
+                    <!-- What You Learned -->
+                    <div class="card-custom p-4 mb-4">
+                        <h5><i class="bi bi-lightbulb" style="color: var(--accent);"></i> What I Learned</h5>
+                        <p class="mb-0" style="color: var(--text-secondary); line-height: 1.8;">{{ project.lessons_learned }}</p>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="fade-in delay-4 d-flex gap-3 mt-4">
+                    {% if project.github_link %}
+                    <a href="{{ project.github_link }}" target="_blank" class="btn btn-accent">
+                        <i class="bi bi-github"></i> View on GitHub
+                    </a>
+                    {% endif %}
+                    {% if project.demo_link %}
+                    <a href="{{ project.demo_link }}" target="_blank" class="btn btn-outline-accent">
+                        <i class="bi bi-play-circle"></i> Live Demo
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'projects' %}" class="btn btn-outline-accent">
+                        <i class="bi bi-grid"></i> All Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

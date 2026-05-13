@@ -1,0 +1,71 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <p class="mono mb-2 fade-in" style="color: var(--accent);">// projects</p>
+        <h1 class="section-title fade-in delay-1">My AI Projects</h1>
+        <p class="section-subtitle fade-in delay-2">
+            Six projects showcasing AI development skills — from chatbots and agent workflows to
+            machine learning models and full-stack Django applications.
+        </p>
+
+        <!-- Category Filter -->
+        <div class="mb-4 fade-in delay-2">
+            <a href="{% url 'projects' %}" class="filter-pill {% if not selected_category %}active{% endif %}">All</a>
+            {% for value, label in categories %}
+                <a href="{% url 'projects' %}?category={{ value }}" class="filter-pill {% if selected_category == value %}active{% endif %}">{{ label }}</a>
+            {% endfor %}
+        </div>
+
+        <!-- Project Grid -->
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4 fade-in delay-{{ forloop.counter }}">
+                <div class="card-custom h-100">
+                    <div class="project-img-placeholder">
+                        {% if project.category == 'chatbot' %}
+                            <i class="bi bi-chat-dots"></i>
+                        {% elif project.category == 'agent' %}
+                            <i class="bi bi-diagram-3"></i>
+                        {% elif project.category == 'langchain' %}
+                            <i class="bi bi-link-45deg"></i>
+                        {% elif project.category == 'media' %}
+                            <i class="bi bi-play-circle"></i>
+                        {% elif project.category == 'ml' %}
+                            <i class="bi bi-graph-up-arrow"></i>
+                        {% elif project.category == 'django' %}
+                            <i class="bi bi-globe"></i>
+                        {% else %}
+                            <i class="bi bi-cpu"></i>
+                        {% endif %}
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="cat-badge">{{ project.get_category_display }}</span>
+                        <h5 class="card-title mt-2">{{ project.title }}</h5>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;" class="flex-grow-1">{{ project.summary }}</p>
+                        <div class="mb-3">
+                            {% for tool in project.tools_list %}
+                                <span class="tag">{{ tool }}</span>
+                            {% endfor %}
+                        </div>
+                        <a href="{% url 'project_detail' project.slug %}" class="btn btn-outline-accent btn-sm mt-auto">
+                            View Details <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="text-center py-5" style="color: var(--text-secondary);">
+                    <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                    <p class="mt-3">No projects found in this category.</p>
+                    <a href="{% url 'projects' %}" class="btn btn-outline-accent">View All Projects</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
